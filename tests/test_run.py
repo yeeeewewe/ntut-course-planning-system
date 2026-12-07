@@ -1,4 +1,4 @@
-from f1_manager import get_data, delete_course, query_courses
+from modules.f1_manager import get_data, delete_course, query_courses
 
 # 模擬組員給的假資料
 mock_classrooms = ["TR-212", "TR-310", "TR-401", "TR-515", "TR-601"]

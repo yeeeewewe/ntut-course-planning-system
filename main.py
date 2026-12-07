@@ -11,7 +11,7 @@ from modules.student import validate_student
 from modules.student_crud import student_action
 from modules.timetable_ui import timetable_menu
 from modules.activity_ui import activity_menu
-from modules.planner_ui import planner_menu
+
 
 
 def create_input_handler():
