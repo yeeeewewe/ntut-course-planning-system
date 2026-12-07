@@ -13,6 +13,7 @@ from modules.timetable_ui import timetable_menu
 from modules.activity_ui import activity_menu
 
 
+
 def create_input_handler():
     """閉包保存暫存堆疊，離開 with 時自動恢復上一層。"""
     debug_mode = False
@@ -22,7 +23,6 @@ def create_input_handler():
         nonlocal debug_mode
         debug_mode = True
         print("Debug 模式已啟用，可輸入 /stop 結束程式，或 /view student|classroom|course|activity 查看資料。")
-
 
     stack = []
 
@@ -174,7 +174,7 @@ def create_input_handler():
                 elif choice == "4":
                     with input_context():
                         activity_menu(activities, courses, classrooms, students, read_input, show_menu, period_times)
-                elif choice in ("3", "5"):
+                elif choice == "5" or choice == "3":
                     os.system("cls" if os.name == "nt" else "clear")
                     print("此功能尚未開放。")
                     read_input("按 Enter 繼續")

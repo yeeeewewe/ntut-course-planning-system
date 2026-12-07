@@ -1,6 +1,12 @@
 # ntut-course-planning-system
 NTUT Computer Programming Group Project
 
+F7 智慧課表規劃：執行 `python main.py`，主選單選 `3`，再選 `1`。
+支援必修、候選選修、學分上下限、禁用時段與偏好權重，回傳依評分排序的可行課表。
+保留原有選課，只提供規劃建議，不自動加退選；逾時明確標示部分結果。
+詳細介面、評分公式及 TDD 紀錄見 [F7 說明](docs/f7.md)。
+驗收：`python -m unittest discover -s tests -p 'test_planner*.py' -v`。
+
 F4 校園活動與教室配置：執行 `python main.py`，主選單選擇 `4`。
 支援新增、取消、修改、查詢、學生報名及場地試算；活動與報名保留於本次執行期間，返回主選單再進入仍會保留。
 教室取自 `data/classrooms.json`，可新增 `equipment` 字串清單；未設定代表無設備。

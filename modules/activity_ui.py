@@ -5,7 +5,15 @@ from .activity import (
     search_activities, update_activity,
 )
 from .period_times import default_period_times
+from datetime import date, timedelta
 
+def resolve_end_date(day, start, end):
+    """計算活動結束日期。"""
+    if end == "00:00" and start != "00:00":
+        return (
+            date.fromisoformat(day) + timedelta(days=1)
+        ).isoformat()
+    return day
 
 def input_activity(read_input, activity_id, current=None):
     """修改時空白保留原值，設備輸入 - 可清空。"""
@@ -25,12 +33,17 @@ def input_activity(read_input, activity_id, current=None):
     day = value("日期（YYYY-MM-DD）：", current.get("start", "")[:10])
     start = time_value("開始時間（HHMM，例如 0800）：", "start")
     end = time_value("結束時間（HHMM，例如 0900，同日）：", "end")
+    end_day = day
+
+    if end == "00:00" and start != "00:00":
+        end_day = resolve_end_date(day, start, end)
+
     capacity = int(value("預計人數／報名上限：", str(current.get("capacity", ""))))
     kind = value("活動類型：", current.get("type", ""))
     equipment = value("所需設備（以逗號分隔，- 表示無）：",
                       ",".join(current.get("required_equipment", [])))
     return dict(id=activity_id, name=name, start=f"{day}T{start}+08:00",
-                end=f"{day}T{end}+08:00", capacity=capacity, type=kind,
+                end=f"{end_day}T{end}+08:00", capacity=capacity, type=kind,
                 required_equipment=[] if equipment in ("", "-") else
                 [item.strip() for item in equipment.replace("，", ",").split(",")])
 

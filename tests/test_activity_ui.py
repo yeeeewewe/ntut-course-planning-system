@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 from modules.activity_ui import activity_action, activity_menu, input_activity
 from modules.activity import add_activity
 from modules.period_times import default_period_times
+from modules.activity_ui import resolve_end_date
 
 
 class TestActivityUI(unittest.TestCase):
@@ -95,6 +96,51 @@ class TestActivityUI(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "課程 C1"):
             create("MORNING", "11:50", "12:10")
 
+    def test_update_nonexistent_activity(self):
+        with self.assertRaisesRegex(ValueError, "不存在"):
+            self.action("3", ["UNKNOWN"])
+        self.assertFalse(self.activities)
 
+    def test_invalid_action_choice(self):
+        with self.assertRaisesRegex(ValueError, "請輸入合法選項"):
+            self.action("7", ["A1"])
+        self.assertFalse(self.activities)
+
+    def test_activity_ends_at_midnight(self):
+        values = iter([
+            "夜間活動",
+            "2026-11-18",
+            "2300",
+            "0000",
+            "20",
+            "聚會",
+            "-"
+        ])
+        record = input_activity(
+            lambda _: next(values), "A1"
+        )
+        self.assertEqual(
+            record["start"],
+            "2026-11-18T23:00+08:00"
+        )
+        self.assertEqual(
+            record["end"],
+            "2026-11-19T00:00+08:00"
+        )
+    def test_resolve_end_date(self):
+        cases = [
+            ("0800", "0900", "2026-11-18"),
+            ("2300", "0000", "2026-11-19"),
+            ("0000", "0000", "2026-11-18")
+        ]
+
+        for start, end, expected in cases:
+            with self.subTest(start=start, end=end):
+                result = resolve_end_date(
+                    "2026-11-18",
+                    start[:2] + ":" + start[2:],
+                    end[:2] + ":" + end[2:]
+                )
+                self.assertEqual(result, expected)
 if __name__ == "__main__":
     unittest.main()

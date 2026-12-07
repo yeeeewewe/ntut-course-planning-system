@@ -1,5 +1,5 @@
 import unittest
-from f5_course_filter import filter_and_check_courses
+from modules.f5_course_filter import filter_and_check_courses
 
 
 class TestF5CourseFilter(unittest.TestCase):
